@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ffd6e7, #ff8fab);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#ffd6e7 1px, transparent 1px);
+  background-size: 40px 40px, 60px 60px;
+  animation: sparkleMove 10s linear infinite;
+  opacity: 0.5;
+}
+.heart-container {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.heart-shape {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: #ff2d55;
+  transform: rotate(45deg);
+  animation: pulse 1.3s infinite;
+  box-shadow: 0 0 40px rgba(255,45,85,0.6);
+}
+.heart-shape::before,
+.heart-shape::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: #ff2d55;
+  border-radius: 50%;
+}
+
+.heart-shape::before { top: -110px; left: 0; }
+.heart-shape::after { left: -110px; top: 0; }
+
+.message {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+}
+.overlay-message,
+.love-letter {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.9);
+  color: #d1004b;
+  padding: 18px 25px;
+  border-radius: 20px;
+  font-weight: bold;
+  opacity: 0;
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.overlay-message { top: 10%; }
+.love-letter { bottom: 8%; max-width: 400px; }
+
+.show {
+  opacity: 1;
+}
+
+.click-heart {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp 1s forwards;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%,100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.12); }
+}
+
+@keyframes sparkleMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 200px 200px, -200px 200px; }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-80px) scale(1.5);
+    opacity: 0;
+  }
+}
